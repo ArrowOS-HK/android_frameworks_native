@@ -35,8 +35,8 @@ namespace skia {
  */
 class KawaseBlurFilter: public BlurFilter {
 public:
-    // Maximum number of render passes
-    static constexpr uint32_t kMaxPasses = 4;
+    // Maximum Dual-Kawase pyramid downsample/upsample levels beyond kInputScale (1/4).
+    static constexpr uint32_t kMaxPasses = 3;
 
     explicit KawaseBlurFilter();
     virtual ~KawaseBlurFilter(){}
@@ -47,6 +47,7 @@ public:
 
 private:
     sk_sp<SkRuntimeEffect> mBlurEffect;
+    sk_sp<SkRuntimeEffect> mUpsampleEffect;
 };
 
 } // namespace skia
